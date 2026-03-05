@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Misti</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-family:Arial;
+background:linear-gradient(#020111,#3a3a52,#ff9966);
+color:white;
+}
+
+/* SUN */
+
+.sun{
+position:absolute;
+width:160px;
+height:160px;
+border-radius:50%;
+background:radial-gradient(circle,#ffd700,#ff8c00);
+bottom:-200px;
+left:50%;
+transform:translateX(-50%);
+animation:sunrise 12s forwards;
+box-shadow:0 0 100px gold;
+}
+
+@keyframes sunrise{
+to{bottom:65%;}
+}
+
+/* TEXT */
+
+.container{
+z-index:2;
+}
+
+h1{
+font-size:50px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 40px gold;}
+}
+
+h2{
+font-size:32px;
+color:#ffdde1;
+}
+
+/* FLOWERS */
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:30px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:absolute;
+font-size:12px;
+animation:sparkle 2s infinite;
+}
+
+@keyframes sparkle{
+0%,100%{opacity:0}
+50%{opacity:1}
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+color:red;
+font-size:18px;
+animation:heartFloat 6s linear infinite;
+}
+
+@keyframes heartFloat{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+text-align:center;
+width:300px;
+transition:0.4s;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+z-index:5;
+}
+
+.popup.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.popup button{
+margin-top:15px;
+padding:8px 15px;
+border:none;
+background:#ff4b5c;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<div class="container">
+<h1>☀️ Good Morning ☀️</h1>
+<h2>Misti ❤️</h2>
+<p>Tap anywhere on the screen 💌</p>
+</div>
+
+<div class="popup" id="lovePopup">
+<h2>For You Misti ❤️</h2>
+<p>
+Good Morning Misti 🌸  
+You make every morning brighter.  
+I hope your day is full of happiness and smiles.  
+Always keep shining ☀️
+</p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* FLOWERS */
+
+function createFlower(){
+let flower=document.createElement("div");
+flower.className="flower";
+
+let flowers=["🌸","🌺","🌷","🌹"];
+flower.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(6+Math.random()*5)+"s";
+flower.style.fontSize=(25+Math.random()*20)+"px";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>flower.remove(),11000);
+}
+
+setInterval(createFlower,350);
+
+
+/* SPARKLES */
+
+function sparkle(){
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),2000);
+}
+
+setInterval(sparkle,300);
+
+
+/* HEART RAIN */
+
+function heartRain(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(heartRain,500);
+
+
+/* POPUP */
+
+document.body.addEventListener("click",function(){
+document.getElementById("lovePopup").classList.add("active");
+});
+
+function closePopup(){
+document.getElementById("lovePopup").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>ll
